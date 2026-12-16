@@ -1,19 +1,22 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
-  Bot, CalendarDays, Check, ChevronRight, CloudSun, Heart, MapPin, MessageCircleQuestion,
-  PawPrint, Send, Sparkles, WandSparkles, X,
+  ArrowLeft, Bot, CalendarDays, Check, ChevronRight, CloudSun, Heart, History, MapPin,
+  MessageCircleQuestion, PawPrint, Send, Sparkles, WandSparkles, X,
 } from 'lucide-react'
 import { streamChat, type ChatMessage } from '@/services/ai'
 import { dispatchAIWorkAction, requestWorkAction } from '@/lib/aiWork'
 import type { AIWorkAction } from '@/lib/aiWork'
+import {
+  conversationTitle, createAIConversation, formatConversationDay, formatConversationTime,
+  loadAIConversations, localDay, saveAIConversations,
+} from '@/lib/aiHistory'
+import type { AIConversation, AssistantMode } from '@/lib/aiHistory'
+import { useAppStore } from '@/store/useAppStore'
 import AnimatedOverlay from '@/components/AnimatedOverlay'
 
 const POS_KEY = 'ai-fab-pos'
-const HIST_KEY = 'ai-chat-history'
-type AssistantMode = 'chat' | 'work'
-
+type HistoryView = 'closed' | 'list' | 'detail'
 interface FloatingPos { x: number; y: number; side: 'left' | 'right' }
-interface StoredQAPair { q: string; a: string; t: number }
 
 function loadPos(): FloatingPos | null {
   try {
@@ -24,24 +27,11 @@ function loadPos(): FloatingPos | null {
 function savePos(p: FloatingPos) {
   try { localStorage.setItem(POS_KEY, JSON.stringify(p)) } catch { /* empty */ }
 }
-function loadHistory(): StoredQAPair[] {
-  try {
-    const raw = localStorage.getItem(HIST_KEY)
-    return raw ? JSON.parse(raw) : []
-  } catch { return [] }
-}
-function saveHistory(h: StoredQAPair[]) {
-  try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(-50))) } catch { /* empty */ }
-}
-function initialChatHistory(): ChatMessage[] {
-  return loadHistory().flatMap((pair): ChatMessage[] => [
-    { role: 'user', content: pair.q },
-    { role: 'assistant', content: pair.a },
-  ])
-}
 
 export default function AIFab() {
   const fabRef = useRef<HTMLDivElement>(null)
+  const userId = useAppStore((state) => state.user?.id ?? 'guest')
+  const accountRef = useRef(userId)
   const [pos, setPos] = useState<FloatingPos>(() => {
     const saved = loadPos()
     if (saved) return saved
@@ -50,8 +40,10 @@ export default function AIFab() {
   })
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState<AssistantMode>('chat')
-  const [chatHistory, setChatHistory] = useState<ChatMessage[]>(initialChatHistory)
-  const [workHistory, setWorkHistory] = useState<ChatMessage[]>([])
+  const [today, setToday] = useState(localDay)
+  const [conversations, setConversations] = useState<AIConversation[]>(() => loadAIConversations(userId))
+  const [historyView, setHistoryView] = useState<HistoryView>('closed')
+  const [selectedHistoryId, setSelectedHistoryId] = useState<string | null>(null)
   const [proposal, setProposal] = useState<AIWorkAction | null>(null)
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
@@ -61,7 +53,22 @@ export default function AIFab() {
   const draggingRef = useRef(false)
   const dragStart = useRef<{ mx: number; my: number; px: number; py: number }>({ mx: 0, my: 0, px: 0, py: 0 })
   const chatEndRef = useRef<HTMLDivElement>(null)
-  const history = mode === 'chat' ? chatHistory : workHistory
+
+  const currentConversation = conversations
+    .filter((item) => item.mode === mode && item.day === today)
+    .sort((a, b) => b.updatedAt - a.updatedAt)[0]
+  const currentHistory = currentConversation?.messages ?? []
+  const selectedConversation = conversations.find((item) => item.id === selectedHistoryId) ?? null
+  const history = historyView === 'detail' && selectedConversation ? selectedConversation.messages : currentHistory
+
+  useEffect(() => {
+    accountRef.current = userId
+    setConversations(loadAIConversations(userId))
+    setHistoryView('closed')
+    setSelectedHistoryId(null)
+    setProposal(null)
+    setErrMsg('')
+  }, [userId])
 
   useEffect(() => {
     const anchor = () => setPos((prev) => snapToEdge(prev))
@@ -69,7 +76,38 @@ export default function AIFab() {
     return () => window.removeEventListener('resize', anchor)
   }, [])
 
-  useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [typingText, history, open, proposal])
+  useEffect(() => {
+    const refreshDay = () => setToday(localDay())
+    const timer = window.setInterval(refreshDay, 60000)
+    if (open) refreshDay()
+    return () => window.clearInterval(timer)
+  }, [open])
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [typingText, history, open, proposal, historyView, selectedHistoryId])
+
+  const commitMessages = (owner: string, targetMode: AssistantMode, day: string, messages: ChatMessage[]) => {
+    if (accountRef.current !== owner) return
+    setConversations((previous) => {
+      const existing = previous
+        .filter((item) => item.mode === targetMode && item.day === day)
+        .sort((a, b) => b.updatedAt - a.updatedAt)[0]
+      const now = Date.now()
+      const nextConversation: AIConversation = existing
+        ? { ...existing, messages, title: conversationTitle(messages), updatedAt: now }
+        : createAIConversation(targetMode, messages, day)
+      const next = [nextConversation, ...previous.filter((item) => item.id !== existing?.id)]
+      saveAIConversations(owner, next)
+      return next
+    })
+  }
+
+  const closeHistory = () => {
+    setHistoryView('closed')
+    setSelectedHistoryId(null)
+    setErrMsg('')
+  }
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (open) return
@@ -117,14 +155,13 @@ export default function AIFab() {
     return { x: side === 'left' ? leftX : rightX, y: clampedY, side }
   }
 
-  const sendChat = async (text: string, nextHistory: ChatMessage[]) => {
+  const sendChat = async (owner: string, day: string, _text: string, nextHistory: ChatMessage[]) => {
     let answer = ''
     await streamChat(nextHistory, {
       onDelta: (delta) => { answer += delta; setTypingText(answer) },
       onDone: () => {
         const final = answer.trim() || '（无内容）'
-        setChatHistory([...nextHistory, { role: 'assistant', content: final }])
-        saveHistory([...loadHistory(), { q: text, a: final, t: Date.now() }])
+        commitMessages(owner, 'chat', day, [...nextHistory, { role: 'assistant', content: final }])
         setTypingText('')
         setSending(false)
       },
@@ -135,10 +172,10 @@ export default function AIFab() {
     })
   }
 
-  const sendWork = async (nextHistory: ChatMessage[]) => {
+  const sendWork = async (owner: string, day: string, nextHistory: ChatMessage[]) => {
     try {
       const result = await requestWorkAction(nextHistory)
-      setWorkHistory([...nextHistory, { role: 'assistant', content: result.reply }])
+      commitMessages(owner, 'work', day, [...nextHistory, { role: 'assistant', content: result.reply }])
       setProposal(result.action.type === 'none' ? null : result.action)
     } catch (reason) {
       setErrMsg(`工作方案生成失败：${reason instanceof Error ? reason.message : String(reason)}`)
@@ -147,30 +184,29 @@ export default function AIFab() {
     }
   }
 
-  const send = useCallback(async () => {
+  const send = async () => {
     const text = input.trim()
-    if (!text || sending) return
+    if (!text || sending || historyView !== 'closed') return
     setErrMsg('')
     setProposal(null)
-    const currentHistory = mode === 'chat' ? chatHistory : workHistory
     const nextHistory: ChatMessage[] = [...currentHistory, { role: 'user', content: text }]
-    if (mode === 'chat') setChatHistory(nextHistory)
-    else setWorkHistory(nextHistory)
+    commitMessages(userId, mode, today, nextHistory)
     setInput('')
     setSending(true)
     setTypingText('')
-    if (mode === 'chat') await sendChat(text, nextHistory)
-    else await sendWork(nextHistory)
-  }, [input, sending, mode, chatHistory, workHistory])
+    if (mode === 'chat') await sendChat(userId, today, text, nextHistory)
+    else await sendWork(userId, today, nextHistory)
+  }
 
   const clearHistory = () => {
-    if (mode === 'chat') {
-      setChatHistory([])
-      saveHistory([])
-    } else {
-      setWorkHistory([])
-      setProposal(null)
+    if (currentConversation) {
+      setConversations((previous) => {
+        const next = previous.filter((item) => item.id !== currentConversation.id)
+        saveAIConversations(userId, next)
+        return next
+      })
     }
+    setProposal(null)
     setErrMsg('')
   }
 
@@ -206,22 +242,54 @@ export default function AIFab() {
       </div>
 
       <AnimatedOverlay open={open} className="ai-chat-overlay" onBackdropClick={() => setOpen(false)} onEscape={() => setOpen(false)}>
-        <section className={`ai-chat ai-mode-${mode}`} role="dialog" aria-modal="true" aria-label="小柯基助手">
-            <div className="ai-chat-header">
-              <div className="ai-chat-title"><Bot size={20} /><span>小柯基助手</span></div>
-              <div className="ai-chat-header-actions">
-                <button className="ai-chat-clear" onClick={clearHistory} title="清空当前模式的对话">清空</button>
-                <button className="ai-chat-close" onClick={() => setOpen(false)} aria-label="关闭助手"><X size={18} /></button>
-              </div>
+        <section className={`ai-chat ai-mode-${mode}${historyView !== 'closed' ? ' ai-is-history' : ''}`} role="dialog" aria-modal="true" aria-label="小柯基助手">
+          <div className="ai-chat-header">
+            <div className="ai-chat-title">
+              {historyView === 'closed' ? <Bot size={20} /> : <History size={20} />}
+              <span>{historyView === 'closed' ? '小柯基助手' : historyView === 'list' ? '历史对话' : '对话详情'}</span>
             </div>
+            <div className="ai-chat-header-actions">
+              {historyView === 'closed' ? (
+                <>
+                  <button className="ai-chat-history" onClick={() => { setHistoryView('list'); setErrMsg('') }} aria-label="查看历史对话" title="查看历史对话"><History size={17} /><span>历史</span></button>
+                  <button className="ai-chat-clear" onClick={clearHistory} title="只清空今天的当前模式对话，更早记录不受影响">清空</button>
+                </>
+              ) : <button className="ai-chat-clear ai-history-back" onClick={historyView === 'detail' ? () => { setHistoryView('list'); setSelectedHistoryId(null) } : closeHistory}><ArrowLeft size={16} />返回</button>}
+              <button className="ai-chat-close" onClick={() => setOpen(false)} aria-label="关闭助手"><X size={18} /></button>
+            </div>
+          </div>
 
+          {historyView === 'closed' && (
             <div className="ai-mode-tabs" role="tablist" aria-label="助手功能模式">
               <button type="button" role="tab" aria-selected={mode === 'chat'} className={mode === 'chat' ? 'is-active' : ''} disabled={sending} onClick={() => { setMode('chat'); setErrMsg('') }}><MessageCircleQuestion />答疑</button>
               <button type="button" role="tab" aria-selected={mode === 'work'} className={mode === 'work' ? 'is-active' : ''} disabled={sending} onClick={() => { setMode('work'); setErrMsg('') }}><WandSparkles />工作</button>
             </div>
+          )}
 
+          {historyView === 'list' ? (
+            <div className="ai-history-list" aria-label="历史对话列表">
+              <p className="ai-history-intro">每天开启新对话，之前的内容会留在这里。</p>
+              {conversations.length === 0 ? (
+                <div className="ai-history-empty"><History size={34} /><strong>还没有历史对话</strong><span>完成一次答疑或工作任务后，就能在这里找到。</span></div>
+              ) : conversations.map((item) => (
+                <button key={item.id} className="ai-history-item" onClick={() => { setSelectedHistoryId(item.id); setHistoryView('detail') }}>
+                  <span className="ai-history-item-meta"><span>{formatConversationDay(item.day, today)}</span><span className={`ai-history-mode ai-history-mode-${item.mode}`}>{item.mode === 'chat' ? '答疑' : '工作'}</span></span>
+                  <strong>{item.title}</strong>
+                  <small>{item.messages.length} 条消息 · {formatConversationTime(item.updatedAt)}</small>
+                  <ChevronRight size={18} />
+                </button>
+              ))}
+            </div>
+          ) : (
             <div className="ai-chat-messages">
-              {history.length === 0 && (
+              {historyView === 'detail' && selectedConversation && (
+                <div className="ai-history-detail-meta">
+                  <span>{formatConversationDay(selectedConversation.day, today)} · {selectedConversation.day} · {selectedConversation.mode === 'chat' ? '答疑' : '工作'}</span>
+                  <small>历史对话仅供查看，不会带入今天的新对话。</small>
+                </div>
+              )}
+
+              {historyView === 'closed' && history.length === 0 && (
                 <div className="ai-chat-welcome">
                   {mode === 'chat' ? <PawPrint size={36} className="ai-welcome-icon" /> : <Sparkles size={36} className="ai-welcome-icon" />}
                   <p>{mode === 'chat' ? '嗨，我是小柯基' : '告诉我你想做什么'}</p>
@@ -230,15 +298,16 @@ export default function AIFab() {
                 </div>
               )}
 
-              {history.map((message, index) => <div key={`${mode}-${index}`} className={`ai-msg ai-msg-${message.role === 'user' ? 'user' : 'bot'}`}>{message.content}</div>)}
+              {history.map((message, index) => <div key={`${historyView}-${mode}-${index}`} className={`ai-msg ai-msg-${message.role === 'user' ? 'user' : 'bot'}`}>{message.content}</div>)}
 
-              {mode === 'work' && proposal && <ProposalCard action={proposal} onExecute={executeProposal} onCancel={() => setProposal(null)} />}
-
-              {sending && <div className="ai-msg ai-msg-bot ai-msg-typing">{mode === 'chat' && typingText ? typingText : <span className="ai-working-indicator"><span className="ai-typing-dots"><i /><i /><i /></span>{mode === 'work' ? '正在整理操作方案' : ''}</span>}</div>}
+              {historyView === 'closed' && mode === 'work' && proposal && <ProposalCard action={proposal} onExecute={executeProposal} onCancel={() => setProposal(null)} />}
+              {historyView === 'closed' && sending && <div className="ai-msg ai-msg-bot ai-msg-typing">{mode === 'chat' && typingText ? typingText : <span className="ai-working-indicator"><span className="ai-typing-dots"><i /><i /><i /></span>{mode === 'work' ? '正在整理操作方案' : ''}</span>}</div>}
               {errMsg && <div className="ai-chat-error" role="alert">{errMsg}</div>}
               <div ref={chatEndRef} />
             </div>
+          )}
 
+          {historyView === 'closed' ? (
             <div className="ai-chat-input">
               <textarea
                 rows={1}
@@ -251,7 +320,10 @@ export default function AIFab() {
               />
               <button className="ai-send" onClick={() => void send()} disabled={sending || !input.trim()} aria-label="发送消息"><Send size={18} /></button>
             </div>
-          </section>
+          ) : historyView === 'detail' ? (
+            <div className="ai-history-footer"><button type="button" onClick={() => { setHistoryView('list'); setSelectedHistoryId(null) }}>返回列表</button><button type="button" className="ai-history-today" onClick={closeHistory}>回到今天</button></div>
+          ) : null}
+        </section>
       </AnimatedOverlay>
     </>
   )
