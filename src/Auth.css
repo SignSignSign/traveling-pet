@@ -62,6 +62,7 @@
 .auth-scene > img { display: block; }
 .auth-submit { cursor: pointer; }
 .auth-submit:disabled { cursor: wait; }
+.auth-field-hint { display: block; margin-top: -8px; color: var(--auth-soft); font-size: 14px; line-height: 1.65; }
 .auth-form-card label > div:focus-within { border-color: var(--auth-moss); box-shadow: 0 0 0 3px #436b511c; }
 .auth-form-card input:focus-visible, .auth-submit:focus-visible, .auth-switch a:focus-visible { outline: 3px solid #b17b35; outline-offset: 3px; }
 .auth-form-card input:focus-visible { border-radius: 4px; }

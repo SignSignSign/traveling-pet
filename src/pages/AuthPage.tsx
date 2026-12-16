@@ -27,8 +27,8 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
     event.preventDefault()
     setError('')
     const accountName = normalizeAccountName(name)
-    if (!accountName) return setError('请输入旅行姓名')
-    if (accountName.length > 30) return setError('旅行姓名最多 30 个字符')
+    if (!accountName) return setError('请输入旅行账号名')
+    if (accountName.length > 30) return setError('旅行账号名最多 30 个字符')
     if (password.length < 6) return setError('密码至少需要 6 个字符')
     setBusy(true)
     try {
@@ -60,9 +60,10 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           </div>
           <span className="auth-eyebrow">{mode === 'login' ? switching ? 'SWITCH TRAVELER' : 'WELCOME HOME' : 'CREATE YOUR HOME'}</span>
           <h2>{mode === 'login' ? switching ? '切换旅行账号' : '欢迎回家' : '领取你的小屋钥匙'}</h2>
-          <p>{mode === 'login' ? switching ? '已退出上一个账号，输入另一个旅行姓名和密码即可切换。' : '用旅行姓名和密码，继续上一次的旅行计划。' : '只需姓名和密码，就能保存属于你的旅行足迹。'}</p>
+          <p>{mode === 'login' ? switching ? '已退出上一个账号，输入另一个旅行账号名和密码即可切换。' : '用旅行账号名和密码，继续上一次的旅行计划。' : '设置唯一账号名和密码，就能保存属于你的旅行足迹。'}</p>
           <form onSubmit={submit} noValidate onInput={() => setError('')}>
-            <label><span>{mode === 'login' ? '姓名' : '旅行昵称'}</span><div><UserRound /><input value={name} onChange={(event) => setName(event.target.value)} maxLength={30} autoComplete="username" placeholder={mode === 'login' ? '你的旅行姓名' : '怎么称呼你？'} /></div></label>
+            <label><span>{mode === 'login' ? '账号名' : '旅行账号名'}</span><div><UserRound /><input value={name} onChange={(event) => setName(event.target.value)} maxLength={30} autoComplete="username" aria-describedby={mode === 'register' ? 'account-name-hint' : undefined} spellCheck={false} placeholder={mode === 'login' ? '你的旅行账号名' : '设置一个独一无二的账号名'} /></div></label>
+            {mode === 'register' && <small className="auth-field-hint" id="account-name-hint">账号名全服唯一，不区分英文大小写和全角／半角；注册后用于登录，个人显示昵称可在设置中修改。</small>}
             <label><span>密码</span><div><LockKeyhole /><input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} placeholder="至少 6 个字符" /></div></label>
             {error && <div className="auth-feedback is-error" role="alert">{error}</div>}
             <button className="auth-submit" type="submit" disabled={busy || authStatus === 'loading'}>

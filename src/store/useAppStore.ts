@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Session, User } from '@supabase/supabase-js'
-import { accountNameToEmail, normalizeAccountName } from '@/lib/accountName'
+import { accountNameKey, accountNameToEmail, normalizeAccountName } from '@/lib/accountName'
 import { isSupabaseConfigured, supabase } from '@/lib/supabase'
 import { loadStoredSettings, normalizeWorldSettings } from '@/lib/settings'
 import type { AvatarId, MapId, WorldSettings } from '@/game/types'
@@ -53,6 +53,37 @@ const fallbackProfile = (user: AppUser): AppProfile => ({
   selected_avatar: 'corgi',
   default_city: 'beijing',
 })
+
+const LOCAL_ACCOUNT_NAMES_KEY = 'nemo-local-account-names-v1'
+const duplicateAccountNameError = () => new Error('这个账号名已被使用，请直接登录或换一个账号名')
+
+function readLocalAccountNames() {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(LOCAL_ACCOUNT_NAMES_KEY) ?? '[]')
+    return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+function rememberLocalAccountName(name: string) {
+  const names = readLocalAccountNames()
+  const key = accountNameKey(name)
+  if (names.includes(key)) return true
+  try {
+    localStorage.setItem(LOCAL_ACCOUNT_NAMES_KEY, JSON.stringify([...names, key]))
+    return true
+  } catch {
+    return false
+  }
+}
+
+function registrationError(error: { code?: string; message: string }) {
+  const message = error.message.toLowerCase()
+  if (error.code === '23505' || message.includes('already registered') || message.includes('user_profiles_account_name_unique_idx')) return duplicateAccountNameError()
+  if (message.includes('database error saving new user')) return new Error('注册未完成，账号名可能已被使用，请更换后重试')
+  return new Error(error.message)
+}
 
 let settingsSyncTimer: ReturnType<typeof setTimeout> | null = null
 let initializePromise: Promise<void> | null = null
@@ -135,29 +166,35 @@ export const useAppStore = create<AppState>()(persist((set, get) => {
       if (supabase) {
         const email = await accountNameToEmail(accountName)
         const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-        if (error) throw new Error(error.message === 'Invalid login credentials' ? '姓名或密码不正确' : error.message)
+        if (error) throw new Error(error.message === 'Invalid login credentials' ? '账号名或密码不正确' : error.message)
         await applySession(data.session)
         return
       }
-      const user: AppUser = { id: `local-${accountName.toLocaleLowerCase()}`, name: accountName }
+      const user: AppUser = { id: `local-${accountNameKey(accountName)}`, name: accountName }
+      rememberLocalAccountName(accountName)
       set((state) => ({ user, profile: state.profile?.id === user.id ? state.profile : fallbackProfile(user), authStatus: 'authenticated', cloudStatus: 'local' }))
     },
     signUp: async (name, password) => {
       const accountName = normalizeAccountName(name)
       if (supabase) {
         const current = get().worldSettings
+        const { data: available, error: availabilityError } = await supabase.rpc('is_account_name_available', { candidate: accountName })
+        if (!availabilityError && available === false) throw duplicateAccountNameError()
         const email = await accountNameToEmail(accountName)
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: { data: { account_name: accountName, nickname: accountName, selected_avatar: current.avatar, default_city: current.map } },
         })
-        if (error) throw new Error(error.message.includes('already registered') ? '这个姓名已被使用，请直接登录或换一个姓名' : error.message)
-        if (!data.session) throw new Error('这个姓名已被使用，请直接登录或换一个姓名')
+        if (error) throw registrationError(error)
+        if (!data.session) throw duplicateAccountNameError()
         await applySession(data.session)
         return
       }
-      const user: AppUser = { id: `local-${accountName.toLocaleLowerCase()}`, name: accountName }
+      const accountKey = accountNameKey(accountName)
+      if (readLocalAccountNames().includes(accountKey) || get().user?.id === `local-${accountKey}`) throw duplicateAccountNameError()
+      if (!rememberLocalAccountName(accountName)) throw new Error('当前浏览器无法保存账号，请检查存储权限后重试')
+      const user: AppUser = { id: `local-${accountKey}`, name: accountName }
       const profile: AppProfile = { ...fallbackProfile(user), nickname: accountName }
       set({ user, profile, authStatus: 'authenticated', cloudStatus: 'local' })
     },
@@ -175,7 +212,7 @@ export const useAppStore = create<AppState>()(persist((set, get) => {
       const nextSettings = normalizeWorldSettings({ ...worldSettings, avatar: changes.selected_avatar, map: changes.default_city })
       set({ profile, worldSettings: nextSettings, cloudStatus: isSupabaseConfigured ? 'syncing' : 'local' })
       if (supabase) {
-        const { error } = await supabase.from('user_profiles').upsert(profile)
+        const { error } = await supabase.from('user_profiles').update({ nickname: changes.nickname, selected_avatar: changes.selected_avatar, default_city: changes.default_city }).eq('id', user.id)
         if (error) {
           set({ cloudStatus: 'error' })
           throw error
