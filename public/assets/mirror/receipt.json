@@ -1,0 +1,1011 @@
+{
+  "id": "01-L1-0245",
+  "name": "全身镜(落地) / Timber framed floor mirror",
+  "mode": "unified",
+  "revision": "ca9489c05c0c8a2c669ab5723be77212b3c392fffb822f91414b03ecbe893c78",
+  "version": "compact-v2+orientation-v1",
+  "sourceSha256": "e9ff0bbfd2ac02423d6ec15c8803bc1b56367dad5f8af2384bca6f4cc8be289a",
+  "sourceModule": null,
+  "sourceBytes": 8155541,
+  "bytes": 1946928,
+  "entryBytes": 25653,
+  "defaultState": "standing",
+  "states": [
+    "standing",
+    "folded"
+  ],
+  "stateBytes": {
+    "standing": 1250187,
+    "folded": 1263307
+  },
+  "verticesBefore": 17820,
+  "verticesAfter": 9382,
+  "indexedGeometries": 19,
+  "geometryBytesBefore": 570240,
+  "geometryBytesAfter": 371504,
+  "textureBytesBefore": 5409642,
+  "textureBytesAfter": 1973068,
+  "exactTextures": 1,
+  "textureEncodings": [
+    {
+      "id": "46dce68b727d03bac8e74bd47238dcab1f672f8cfe4b7518d735f231129a554d",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "4326a89c7b5164c17177b3edd3eb32b1542b015b17798d4df52cebcf02e81606",
+      "sourceBytes": 14699,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 1.154050588607788,
+      "bytes": 7134,
+      "mime": "image/webp",
+      "outputSha256": "97db4cb5443b147192f4d20dfcd86a559bc7875b798269bf2d5fc783f4171cfc"
+    },
+    {
+      "id": "63c1d3bc235228c053d326d3893cf2fda225dc5a3886b74f76f8d3e291966305",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "a3e5b607ed58bee5a7242e16ff0a600bb56239fc2b07a15f0e9d83b5bdd84c76",
+      "sourceBytes": 20534,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.4150501787662506,
+      "normalMeanDegrees": 0.1409921033651642,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1284,
+      "mime": "image/webp",
+      "outputSha256": "494020b3c9a1c73e98e0234b1f4c55f7e15b8cee6e322441c66a5489243e7060"
+    },
+    {
+      "id": "78062fa236adb5110c3db16fc37f88afe999e809d83db280f6597b932b7d70f1",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "5707c862b92b289f240be5e5d28e630f3c8c0917f3a776a92d7eb502f049389a",
+      "sourceBytes": 61252,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.7085188031196594,
+      "bytes": 32500,
+      "mime": "image/webp",
+      "outputSha256": "1da1f7665f48b0f088a1d6958e358cf731b5685a151113895ea7da0b3cb2763d"
+    },
+    {
+      "id": "cd4022f0efd97c5aca8caa252b5c194d7be66b8626d9785a0df9a08879aa4777",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "1e26c35a2c6eddcc50a167d552de2b40a42a5b8450134b54f3586cfbe71efd3c",
+      "sourceBytes": 71800,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.15608206391334534,
+      "normalMeanDegrees": 0.023155387707035402,
+      "normalP99Degrees": 0.64,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 5194,
+      "mime": "image/webp",
+      "outputSha256": "09ac7cce73a93df40c14af979324cf00e3a49c775f28cdae178e4f2df023ca5b"
+    },
+    {
+      "id": "3944bbb766771794086bc2f3cf020fec7ec5e6b9c2ccc7e1cdf1e69fddbcab94",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "492123d18ea093c5abe7e914d78b13fbdec135b99c5aff403a9d8708767d4058",
+      "sourceBytes": 12611,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 1.0918999910354614,
+      "bytes": 6162,
+      "mime": "image/webp",
+      "outputSha256": "b271ba060f7967dab830f805beef5b25199c1c2ccbe539760afa28087aa3cc44"
+    },
+    {
+      "id": "cd77abc521465d6fe7b35ed16d4fe788748cad6297f769522f34a8d1170fe9e3",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "4ee5540a1c6a8439de7e7985f7c2435337c9715332ede7cf58cc08ca38a53b7c",
+      "sourceBytes": 17436,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.4200626611709595,
+      "normalMeanDegrees": 0.14598727190303862,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1016,
+      "mime": "image/webp",
+      "outputSha256": "e145ecdbdcc5588a45fc3fc602eb1450dc0d15115d883ee6ec112b84502c9d31"
+    },
+    {
+      "id": "ef9dd0dd4a452dcd579d6bb5dc01d4d1f8dd33b81b4571a15b3956b0a50e327d",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "04ed644ac141590bb56d0d792a832b210c3d2761a05fe50ca3078120dd884547",
+      "sourceBytes": 18119,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 1.198512315750122,
+      "bytes": 8904,
+      "mime": "image/webp",
+      "outputSha256": "e060b0132656f5bbbb6cec3e50a2ecc81cbdfe30fd61e96210f0e1d1095ddd76"
+    },
+    {
+      "id": "19b2b39cb3221398d9685e60577495180d56a6fe875f0664c8193e8ded75cbb5",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "46462dec3ca792bb0ebc4ea2939b788e816ae12140d7871e6bbc7603a1747424",
+      "sourceBytes": 22506,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.4086156487464905,
+      "normalMeanDegrees": 0.13692895968051744,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 904,
+      "mime": "image/webp",
+      "outputSha256": "86dbf6da18f82082e917615849d722f7002a0cfefa0474770084a37f0451ae20"
+    },
+    {
+      "id": "b3b13ec936b2ffa7e8a0971506b7662afe6a9bafe5bba6c5a22ce6ccd63ca95b",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "beb29950bd1337fff87ae39f739532fe6386ceca919c1bc5008dfd8d497fb3a6",
+      "sourceBytes": 20415,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 1.259031057357788,
+      "bytes": 8612,
+      "mime": "image/webp",
+      "outputSha256": "c45487bd4813c931209875fb675cd35b7b805f18d8f70bce18c4a930bf911cec"
+    },
+    {
+      "id": "90e6433dbb73cb9fbf3976c95944522cb975faafa57d838ae7a73a791f566291",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "e55d2e073caecba8e0a29abf978186c3a5939df5d95311674a2ca9f47b6d6dc0",
+      "sourceBytes": 27572,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.45966124534606934,
+      "normalMeanDegrees": 0.17028341611421638,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1904,
+      "mime": "image/webp",
+      "outputSha256": "b7aa51056738e12304b66f671d614ab73e38d3b9708f08b96d1308ab3ec7bbd8"
+    },
+    {
+      "id": "e99f75f749e2ec832137a5d19294441965a9af77df5fd3a36b69b6168c922a55",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "2c8be82267720d286519d323aa1a543609d4af3e74e5fac89ba8142dd5d146fa",
+      "sourceBytes": 16344,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 1.225878119468689,
+      "bytes": 8806,
+      "mime": "image/webp",
+      "outputSha256": "6163dd47d846e2abcf159b1c23989519b557cba9d95924eb1e291ee699302592"
+    },
+    {
+      "id": "0e02fcb02438878312a651b630ce481188e91183676e0eceb23b2112d60dd606",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "c2774b7461584e80fe603a9e5f092211f15903ae6aaf10d55de790c2f553b070",
+      "sourceBytes": 22801,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.4451639950275421,
+      "normalMeanDegrees": 0.15970853730559043,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1702,
+      "mime": "image/webp",
+      "outputSha256": "f463e78a3359c21b6a0cc936afcc05d00c4b328ef50f50c574be9bc46094fa4e"
+    },
+    {
+      "id": "216ef4c3495f2fb3ee29c4d39c5b78df769ef9825c3e04e254a32ff7549bd225",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "46a25b0b506d3dd8fd38638a7064083273e7446e79e83976f24ee4ca0b35a328",
+      "sourceBytes": 9844,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 1.2158482074737549,
+      "bytes": 4426,
+      "mime": "image/webp",
+      "outputSha256": "42f46db2683b34e37d4b6d837c2ed3a369fc1ff5d6b90d55c4c8c41d2d63013c"
+    },
+    {
+      "id": "d951e525a484356682f0198688023842e4ce0b73c2952935cf6967ef8f932738",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "3a1d6532a544e96b46bf9d56572d9b3e828d0bb6f3089f8a436c6bfbb5e59138",
+      "sourceBytes": 12543,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.49653953313827515,
+      "normalMeanDegrees": 0.2029834728791684,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1234,
+      "mime": "image/webp",
+      "outputSha256": "fc6f4f998c3931b2a80bbe64cb810cc58df4649b14fd525a4e67c2780f8bcc9b"
+    },
+    {
+      "id": "ce43425834d1a5dd5417708789a713d35c810dc11fdc42241ea85d19b2effdd7",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "333c45eb5871397c004f918ac92635322ab6ec40296c8b4f42b1b2eb676bef9f",
+      "sourceBytes": 4591,
+      "uses": [
+        "map"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "encoding": "webp-lossless",
+      "pixelsExact": true,
+      "alphaExact": true,
+      "maxChannelError": 0,
+      "rgbRMSE": 0,
+      "bytes": 172,
+      "mime": "image/webp",
+      "outputSha256": "673ab1a02a3ed57302be8cd90b4689e4ba6b56c063a210f89d1a4dd2bf495d43"
+    },
+    {
+      "id": "7d93331fcdd98e30a5b4aa0fe847a37e6a813c854d9f6e5296fe7a7ba4cc3b70",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "c3fca669744e2b7dcfcf541dc8efc77e2655494655342e647de23af00fce4a86",
+      "sourceBytes": 3300,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.7661168575286865,
+      "bytes": 856,
+      "mime": "image/webp",
+      "outputSha256": "b71b7c5cb56ab6fb0e613ea947c9da14341880d593a30b13563fa5b6a7e3f5cb"
+    },
+    {
+      "id": "f1bc8d29e8a835d59a989b6624757152741acf4fb75c3bd81cd0e765da349a93",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "68c3c8d6de4f336c3d442977762f91ef78dc921d687fda7873d74dc1af7ce54a",
+      "sourceBytes": 100721,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.16923107206821442,
+      "normalMeanDegrees": 0.0234451596959957,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 47872,
+      "mime": "image/webp",
+      "outputSha256": "8c85c12e1346370dffa23b4910261f0cb520a09ae4c9fbb5220ac954abc2f2a3"
+    },
+    {
+      "id": "9c4643ecadfc3f1a343e6f7d754952304e04be3e855c09eabbce949e2463589e",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "61f284a67074edc9626102f8afe87b35c7da4f94bec20545546ba5f0b13484ac",
+      "sourceBytes": 8040,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 1.1623177528381348,
+      "bytes": 4064,
+      "mime": "image/webp",
+      "outputSha256": "9737d6aad0707e87a5331b57c96d7e0e3d9df68e7a127982ff388a711dc347c6"
+    },
+    {
+      "id": "154310ff89ba5198a4dd60c465d814a7aad9fdae889c4fe5b6f201ae03e7a1a0",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "00fabd70537cfd62b8d4a7066a62adc03383c7f52cae2449bad432d67cf52d62",
+      "sourceBytes": 9384,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.4491111934185028,
+      "normalMeanDegrees": 0.1627506586138736,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1778,
+      "mime": "image/webp",
+      "outputSha256": "147ca4dd19ec0669e6bfc100e4c828b2ac31ae4634a8c0e51f1c39b843ad6a08"
+    },
+    {
+      "id": "60b9e1a4e8fe8f051f8122329d57eeb9176be7609049571c4b25cad0e1bbba10",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "d0353881aef186d6ff12cde2330e7f1c86137b505fe3cdd5b2e22535bccfa774",
+      "sourceBytes": 226825,
+      "uses": [
+        "map"
+      ],
+      "width": 2048,
+      "height": 2048,
+      "encoding": "webp-q95",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 22,
+      "rgbRMSE": 0.6687775254249573,
+      "p99ChannelError": 2.0,
+      "bytes": 76088,
+      "mime": "image/webp",
+      "outputSha256": "cb25cc15b9412299509ee4638ffe72212277838f4f6a987bfaa0a6061a6ffec3"
+    },
+    {
+      "id": "79bf3d3f558d3fb266400777647f621d902dca0da689023136786f804c17acf4",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "0d926b50a8b411d7346f79e96a141f9ee5efea05732d45a177b19f8d00162acb",
+      "sourceBytes": 41311,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 2048,
+      "height": 2048,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.7127575278282166,
+      "bytes": 16134,
+      "mime": "image/webp",
+      "outputSha256": "adf61303595e504d9da8aaedb55c1025350b55b3abeb62dd8bff0ed884acf520"
+    },
+    {
+      "id": "a4729744bbc2b33f98085c6beb5e79d93b8ada94c62822059376fdb7b45acdb0",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "3f4863a34a26574c616d58ab79c94c6563d13b94ffdc63e6401629bf8678c8ec",
+      "sourceBytes": 298345,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 2048,
+      "height": 2048,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.4241657853126526,
+      "normalMeanDegrees": 0.14347358919119513,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.3014594316482544,
+      "bytes": 124898,
+      "mime": "image/webp",
+      "outputSha256": "e3ed39dfaff3306463a1ce9ce3d18229a1b27cfc24fe1eeab1c601197e454fb1"
+    },
+    {
+      "id": "14e9e56118ca8435ca268d4eebad763dc2f61e3ac30c679c2a26da43e653ee42",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "bb075f2a9eb31fedd9b0de74d5dac9d4420a88da1712dbb9cdcda5bafd414a89",
+      "sourceBytes": 385894,
+      "uses": [
+        "map"
+      ],
+      "width": 4096,
+      "height": 4096,
+      "encoding": "webp-q95",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 23,
+      "rgbRMSE": 0.3844594955444336,
+      "p99ChannelError": 2.0,
+      "bytes": 137306,
+      "mime": "image/webp",
+      "outputSha256": "b2c443caca21bf80f9b4c1dde683e1258c112eb3b559c4ac644d22f263430a1d"
+    },
+    {
+      "id": "8b09deae184be68a12b0b182b976d1141480e97cc9a352c4943cfe9e40903cc0",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "e8869d8a9cc676c6f5cabc21966acb9230daa1dbc7c086e3d8fc9945e192000d",
+      "sourceBytes": 68668,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 4096,
+      "height": 4096,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.4000410735607147,
+      "bytes": 21576,
+      "mime": "image/webp",
+      "outputSha256": "26b0a6312af9fcaeb2e82ff8f514a6078e9b02bb0d93fbd5a074257c875db381"
+    },
+    {
+      "id": "53899c1336a5e043324cc465dbec34c6d7c7a375c34beeac84ae850684c715d1",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "46734fcb106d0d6a2fb63af578bf6cd1838ee5550c0d91fdb39136dca8282518",
+      "sourceBytes": 493055,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 4096,
+      "height": 4096,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.24588920176029205,
+      "normalMeanDegrees": 0.047360231473103975,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2992020845413208,
+      "bytes": 189508,
+      "mime": "image/webp",
+      "outputSha256": "ec07a194f8d337ae37fc54e876798b364ab07bc1c5526a7a5c6bc07030e445f2"
+    },
+    {
+      "id": "a1fb6821a512b3bce7b15b1a6276f0d67b24275143b8cc0b851554a6e7889712",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "52746ca4b8ab7bd71146cf35ad2a8cfd3eb4f9d115d02f973e6495e441361e48",
+      "sourceBytes": 390363,
+      "uses": [
+        "map"
+      ],
+      "width": 4096,
+      "height": 4096,
+      "encoding": "webp-q95",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 21,
+      "rgbRMSE": 0.38558003306388855,
+      "p99ChannelError": 2.0,
+      "bytes": 138822,
+      "mime": "image/webp",
+      "outputSha256": "ae41e20eac9fb4943bb5cd634d09eb28a2f6c1789dfb561a7641d0b89aadef10"
+    },
+    {
+      "id": "ae469345ed8820b2831a2a477ef0d981cea091765d0919e201d3fb26c5fc4b6a",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "16464b9bcb1f458e8ff44740ea26ea443ed9d8cdaff1a6618cd2c648f3be232a",
+      "sourceBytes": 69358,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 4096,
+      "height": 4096,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.40193867683410645,
+      "bytes": 21688,
+      "mime": "image/webp",
+      "outputSha256": "25d78ac42ec0a4336539e0286f6bf2145fd5acefa722da6dbd0a5a4d2fcb53c1"
+    },
+    {
+      "id": "7f85ae5b197bd53d56674ef2a209b929f0d833f2b928c04d76714f1c38956904",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "3b38a50aabeb41e7f825fd576cddbcf2454c6dc7c42e9121355327252635d257",
+      "sourceBytes": 491700,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 4096,
+      "height": 4096,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.24473901093006134,
+      "normalMeanDegrees": 0.04705954261185363,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2992020845413208,
+      "bytes": 189586,
+      "mime": "image/webp",
+      "outputSha256": "77d58bcce0e859eab7beb60fe3b7db05303722330fe905e5b157e28909643c8d"
+    },
+    {
+      "id": "d4a10d0fc9ec11773e5e84547ec71aa5567ff8927e1ac9383c471b3cb964a4b0",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "24a908b5ba8fa14372066946f070b8b60615b6890d2fdc0277d817b12f5c961c",
+      "sourceBytes": 223318,
+      "uses": [
+        "map"
+      ],
+      "width": 2048,
+      "height": 2048,
+      "encoding": "webp-q95",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 23,
+      "rgbRMSE": 0.663567841053009,
+      "p99ChannelError": 2.0,
+      "bytes": 74620,
+      "mime": "image/webp",
+      "outputSha256": "143140bf392ab99cd2e992871d1dd6f4d7d62da8f2da4c01db2477d5a2329774"
+    },
+    {
+      "id": "83da3bb4ce97a75b0fe0175b26659a459218d5360b4d9eae1745d216407b3476",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "58fcb7b810f83deadc87d02c8ec0364fcb3c98e8196367f29476d78bf92a9c4c",
+      "sourceBytes": 40637,
+      "uses": [
+        "roughnessMap"
+      ],
+      "width": 2048,
+      "height": 2048,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.7264717817306519,
+      "bytes": 15154,
+      "mime": "image/webp",
+      "outputSha256": "60ff81d335d2f0b58a69b3f462e36aea5fa6db00b8ff0d383bf4b9443843f7fc"
+    },
+    {
+      "id": "69d13963250e9b69b65061517c735e8cf1e19da5b73000a8e2427a9fa65ca54a",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "dac2a28550c0fa5ae78305a4cdeb1a0ca9f4b402a2db854d3d9ed6d469b33a83",
+      "sourceBytes": 305352,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 2048,
+      "height": 2048,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.42499977350234985,
+      "normalMeanDegrees": 0.14405275937434414,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.3058125972747803,
+      "bytes": 127692,
+      "mime": "image/webp",
+      "outputSha256": "d40f8baad12b6f2cd0a1afbab14f4ad67c676b82532d21ed9a14e6c30bdcfb1c"
+    },
+    {
+      "id": "46db6fa9fc682bb90b9f262e22327f00c4ed11d070399425982bf21df95b347c",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "f3d3e6beeeb4f5d0a05485d9c7133c538d3ca083528f487bc0de76aeb06027e3",
+      "sourceBytes": 20556,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.4153931438922882,
+      "normalMeanDegrees": 0.14113780629995176,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1294,
+      "mime": "image/webp",
+      "outputSha256": "eefbda5c587de1901f16770ba0e380be741d78b081f1a9ad326167c81395777b"
+    },
+    {
+      "id": "b7ceee0bb27ad11bfa197b01881e43113b01c98df7aaea8856f49d103de1c0de",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "f2ea7144f5e0d4f60c37bb99c01afffa64c29780bc0abcc1998cfaa13faa6955",
+      "sourceBytes": 71756,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.15625813603401184,
+      "normalMeanDegrees": 0.02324210210008104,
+      "normalP99Degrees": 0.64,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 6740,
+      "mime": "image/webp",
+      "outputSha256": "ffa2574beda4607cd9550659cada36666ed5e1afd544ecdb0d99791014ae189f"
+    },
+    {
+      "id": "d38e7d37fdb4fcba3376f7866708ee3e8602699435fe36f2caad2d8277e22728",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "da4b2a1d10d9b51612dea0f09eb2c9259df51453b9e77aea4ec5d28d91a71fb1",
+      "sourceBytes": 17382,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.41937190294265747,
+      "normalMeanDegrees": 0.1450371066736693,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1018,
+      "mime": "image/webp",
+      "outputSha256": "8f74d10d7c5499791bd1368fd262890d3515e60f0265475f415bc00811e83796"
+    },
+    {
+      "id": "ae4d49e7dd01bc436fd3325a1028060999d2ab67179650add431de2f493cf010",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "94cdfbad36efa30fe8ea4041af6e2d6a1e64182f2e499924b65103cd6a66e2ec",
+      "sourceBytes": 22588,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.40877121686935425,
+      "normalMeanDegrees": 0.1372307486108184,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 842,
+      "mime": "image/webp",
+      "outputSha256": "7289fb4ee57c2eb1c4e75e6d6aa9467233ff78732c11733b40139b4d0d870677"
+    },
+    {
+      "id": "03a5c8408e689134f19d5015f9a2cf68b78211ed00d935964ca7c840dc8546a6",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "2fb8a552a8eed4b095711fc6bf56cdeff02e016117b305de5bbf3afcb1c0ab57",
+      "sourceBytes": 27533,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.4594952166080475,
+      "normalMeanDegrees": 0.17054952808121016,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1878,
+      "mime": "image/webp",
+      "outputSha256": "3cdbb4add3ec2d626403da408bd54832f0ee894680c63a5c3fb35f039a028c95"
+    },
+    {
+      "id": "c72ebcfdfb065f9357a97f7b0d40e080a70498f50d2c89e9a2421c60ee0fdec2",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "3ed54a0a657266202c87fcc9822808e11979b90328c3242ac2c2d2a9089c8a58",
+      "sourceBytes": 22760,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.445095419883728,
+      "normalMeanDegrees": 0.15956062441782137,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1722,
+      "mime": "image/webp",
+      "outputSha256": "b4e717a919cc0acb3d7c10676b2b4570efe0caa2b99da3488f863003ef398026"
+    },
+    {
+      "id": "028e76b4c05aba43943e8504df7f69134bbda8d5f2fd762eb3a568880486ab36",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "4ba537bc3bfc20083843ce0fd4316675c437df9d9073f516b63cbc178960d3d7",
+      "sourceBytes": 12537,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.49636024236679077,
+      "normalMeanDegrees": 0.2028460739466027,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1228,
+      "mime": "image/webp",
+      "outputSha256": "4faea21bd5d0cfd78de5abae29febbdd9cb4b76fe8430dac84033ca0971177af"
+    },
+    {
+      "id": "ffadfc1db739d14d0528d1e9d08cfe2c74fb59350bf0765eaae7f550eea5e6cb",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "cc72f3a0519dd6e37ce5f32b3a58d1322d8b44b31c4ee62b7b1b65e5eba37a94",
+      "sourceBytes": 101455,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.17022748291492462,
+      "normalMeanDegrees": 0.02373492378052333,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 42230,
+      "mime": "image/webp",
+      "outputSha256": "82ccb6505eb5298cf92fcf6bfc5cad7589857f2605da0fdbb475520354b34386"
+    },
+    {
+      "id": "cfda31fe7748b520a7ddb5ec8e2017110be37011ffa5d8391e57e609b6b0278c",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "436f92eadc846d6d3e5ad3a6968597b34b4efa5cd0e8b97189cca9e070a0791d",
+      "sourceBytes": 9377,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 256,
+      "height": 256,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.4473750591278076,
+      "normalMeanDegrees": 0.1617736214609522,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.2710317373275757,
+      "bytes": 1784,
+      "mime": "image/webp",
+      "outputSha256": "c4f5abac5ad1d9597f6a97d85e3f16e61edba33ba86791faec9d66b0f3caef63"
+    },
+    {
+      "id": "ec3990ba1cc01a1e48aa93552f965309bcd4f3b034e47337d1e5b0d66b918d26",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "c2d4ab5069f3bdbbf3495c38819224f776868873fb0acaa2deeca37f352a39ff",
+      "sourceBytes": 298815,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 2048,
+      "height": 2048,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.4244824945926666,
+      "normalMeanDegrees": 0.14367964827598056,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.2992020845413208,
+      "bytes": 125574,
+      "mime": "image/webp",
+      "outputSha256": "db31567d0b84c9a5f57b7c6ea73c95f76e81a683e45e7a8950d65bef4baa6d55"
+    },
+    {
+      "id": "674b90e765688eac42d4d676f0b53033c3d2a27260bd8dd96b7191ac2a4511ae",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "8493865850a9e7f8cdfe4ddc169c089d8188362a6761dc5cac70531e2c8408fc",
+      "sourceBytes": 495323,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 4096,
+      "height": 4096,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.2472764104604721,
+      "normalMeanDegrees": 0.04774943895301975,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2992020845413208,
+      "bytes": 191898,
+      "mime": "image/webp",
+      "outputSha256": "062ac47f9a6a93e0bfa6f98f8b2d226556b682d8b1fa3644717e5c1af0d74956"
+    },
+    {
+      "id": "ee63294e67e26b3c7e3a625d52b61bc74f84b086f88b8711d842823f52669e1a",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "2d4e319d1910636e29cda53d4d9da55c858ff6a0321cf15f4e8037051e653556",
+      "sourceBytes": 493915,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 4096,
+      "height": 4096,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.2464459389448166,
+      "normalMeanDegrees": 0.047505989837813956,
+      "normalP99Degrees": 0.9,
+      "normalMaxDegrees": 1.2992020845413208,
+      "bytes": 191044,
+      "mime": "image/webp",
+      "outputSha256": "9c6da072ac1061c66a0881a903ef3b6e1dbc6a4d9080238aea8078322b3676c8"
+    },
+    {
+      "id": "96e746579c8e2ab0f7508320925f9423982f2e3a2948278e12e2e3ea3f7ee6c7",
+      "policy": "v2-bounded-1",
+      "sourceSha256": "725fd5634c6306db913b82f6516d9f253df4aa0ddd304ed57f8d5920e30937d7",
+      "sourceBytes": 306307,
+      "uses": [
+        "normalMap"
+      ],
+      "width": 2048,
+      "height": 2048,
+      "encoding": "webp-bounded-numeric",
+      "pixelsExact": false,
+      "alphaExact": true,
+      "maxChannelError": 2,
+      "rgbRMSE": 0.42581120133399963,
+      "normalMeanDegrees": 0.14445324541329274,
+      "normalP99Degrees": 1.01,
+      "normalMaxDegrees": 1.3058125972747803,
+      "bytes": 128220,
+      "mime": "image/webp",
+      "outputSha256": "19a30db0ee276c3611f1edc059d689218d473c1c1d8fce4549cce0667faa51ed"
+    }
+  ],
+  "qualification": "unified",
+  "geometryReconstructionExact": true,
+  "allStatesPreserved": true,
+  "allMaterialsPreserved": true,
+  "files": {
+    "README.md": {
+      "bytes": 3470,
+      "sha256": "287e2cc9a229bebd25d92e90b2404a6f8bc634435b22229d3efd29fc16626082"
+    },
+    "THREE-LICENSE.txt": {
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    "asset.mjs": {
+      "bytes": 25504,
+      "sha256": "4e74f61fa24a0704cc47906a54abd6fc05b5d2ff3182cd5f47994b5515684493"
+    },
+    "data.json.gz": {
+      "bytes": 17923,
+      "sha256": "3e6c5baaab19095a2be25f746ed91fd988767d40ae9bf64991cda94817a6f837"
+    },
+    "loader.mjs": {
+      "bytes": 3198,
+      "sha256": "c4394edfa2f78b47f55304d7126f1e16fd13667107fa2475cfd08c1b300fc42d"
+    },
+    "pack-1.bin.gz": {
+      "bytes": 643284,
+      "sha256": "676672ba22d71d345e9a097840f78d2256246d66c3e7467858e0b328276507dc"
+    },
+    "pack-2.bin.gz": {
+      "bytes": 656404,
+      "sha256": "55d98b55ad072d1b50733350847da1232361f1e57854d37ab7ec47698b359b24"
+    },
+    "pack-3.bin.gz": {
+      "bytes": 559833,
+      "sha256": "ecc9bc5a2f95ab81e72a4d3463fd53e0dac7dfb7b6b91e30a8dc13e6d49856e8"
+    },
+    "orientation.json": {
+      "bytes": 972,
+      "sha256": "fee34d4fe5c45aa82291c0fd556d6ed119de9a304702b211a373a9b680c367be"
+    },
+    "orientation.mjs": {
+      "bytes": 866,
+      "sha256": "30c9055eb08b8dbea43642fef0964f63f8a5f86855f11de424ed38c24435ee49"
+    }
+  },
+  "relativeDirectory": "01-L1-0245/compact-v2-e9ff0bbfd2ac",
+  "elapsedSeconds": 49.2,
+  "payloadBytes": 1909287,
+  "orientationRevision": "2026-10-13",
+  "orientationStatus": "unknown",
+  "predecessor": {
+    "batch": "2026-10-12",
+    "zipSha256": "51384f347f9d8b8ba899f60f676bc0b0a229392c7781f4adf1cc72807ffd962b",
+    "receiptSha256": "212347c8c4cac039b25c441321acb6c1a11d3b51bde2071a01eaaf037064fb91"
+  },
+  "publicDistributionCleanup": {
+    "version": "public-package-privacy-20261026-v1",
+    "internalPathsOmitted": true,
+    "rightsNoticesPreserved": true,
+    "originalBuildMetricsRetained": true
+  }
+}

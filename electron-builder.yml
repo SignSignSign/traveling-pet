@@ -1,0 +1,33 @@
+appId: com.mengchong.travelmaster
+productName: 萌宠旅行大师
+directories:
+  output: release
+extraMetadata:
+  main: desktop/main.cjs
+files:
+  - desktop/main.cjs
+  - dist/**/*
+  - package.json
+  - "!node_modules/**/*"
+npmRebuild: false
+asar: false
+mac:
+  category: public.app-category.travel
+  icon: .video-work/AppIcon.icns
+  identity: null
+  target:
+    - target: dmg
+      arch: [arm64]
+dmg:
+  title: 萌宠旅行大师
+  window:
+    width: 660
+    height: 420
+  contents:
+    - x: 170
+      y: 190
+      type: file
+    - x: 490
+      y: 190
+      type: link
+      path: /Applications
